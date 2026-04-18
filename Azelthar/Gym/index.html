@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <!-- Meta Tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="A premium landing page template for an ultra-modern luxury gym and elite fitness club." />
+  <title>IGNITE ELITE | Luxury Fitness Club</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Tailwind custom configuration for this template */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Anton', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#050609',
+            'charcoal-soft': '#0b0e16',
+            'charcoal-elevated': '#141725',
+            accent: '#ff1744',          /* Electric red */
+            'accent-soft': '#ff335c',
+            gold: '#ffb547',            /* Gold / neon orange */
+          },
+          backgroundImage: {
+            'hero-gradient': 'radial-gradient(circle at top, rgba(255,23,68,0.45), transparent 55%), radial-gradient(circle at bottom, rgba(255,181,71,0.35), transparent 55%)',
+            'section-gradient': 'linear-gradient(145deg, rgba(255,23,68,0.12), rgba(255,181,71,0.05))',
+            'card-glass': 'linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01))',
+          },
+          boxShadow: {
+            'glow-red': '0 0 45px rgba(255, 23, 68, 0.55)',
+            'glow-gold': '0 0 40px rgba(255, 181, 71, 0.45)',
+            'soft-elevated': '0 24px 80px rgba(0,0,0,0.85)',
+          },
+          borderRadius: {
+            '3xl': '1.75rem',
+          },
+          spacing: {
+            '18': '4.5rem',
+          },
+          blur: {
+            '3xl': '36px',
+          },
+          keyframes: {
+            'float-slow': {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            'pulse-soft': {
+              '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+              '50%': { opacity: 0.85, transform: 'scale(1.04)' },
+            },
+            'fade-up': {
+              '0%': { opacity: 0, transform: 'translateY(24px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+            'gradient-move': {
+              '0%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+              '100%': { backgroundPosition: '0% 50%' },
+            },
+          },
+          animation: {
+            'float-slow': 'float-slow 6s ease-in-out infinite',
+            'pulse-soft': 'pulse-soft 9s ease-in-out infinite',
+            'fade-up': 'fade-up 650ms ease-out forwards',
+            'gradient-move': 'gradient-move 10s ease infinite',
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Lottie Player CDN -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+  <!-- Base Styles -->
+  <style>
+    /* Global styling for luxury dark theme */
+    body {
+      background-color: #050609;
+      color: #f9fafb;
+    }
+
+    /* Custom scrollbar for desktop */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #050609;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #ff1744, #ffb547);
+      border-radius: 999px;
+    }
+
+    /* Glassmorphism utility class */
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    /* Gradient text helper */
+    .text-gradient {
+      background: linear-gradient(120deg, #ffffff 0%, #ffb547 45%, #ff1744 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Reveal-on-scroll initial state */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    /* Reveal-on-scroll active state */
+    .reveal-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Parallax background containers */
+    .parallax-section {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .parallax-light {
+      position: absolute;
+      inset: auto;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.5;
+      filter: blur(48px);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.35s ease-out;
+    }
+
+    /* Mobile nav toggle transition */
+    .nav-open {
+      max-height: 420px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-closed {
+      max-height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased bg-charcoal text-slate-50">
+  <!-- ===========================
+       Sticky Luxury Navbar
+       =========================== -->
+  <header
+    class="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-charcoal/80 backdrop-blur-xl backdrop-saturate-150">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#hero" class="flex items-center gap-3">
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-accent via-accent-soft to-gold shadow-glow-red">
+          <span class="font-display text-2xl tracking-tight text-black">IE</span>
+        </div>
+        <div class="leading-tight">
+          <p class="font-display text-lg tracking-[0.16em] text-slate-50">IGNITE ELITE</p>
+          <p class="text-[0.65rem] uppercase tracking-[0.24em] text-slate-400">Luxury Performance Club</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-10 text-xs font-medium uppercase tracking-[0.22em] text-slate-300 md:flex">
+        <a href="#about" class="nav-link transition hover:text-accent">About</a>
+        <a href="#programs" class="nav-link transition hover:text-accent">Programs</a>
+        <a href="#trainers" class="nav-link transition hover:text-accent">Trainers</a>
+        <a href="#pricing" class="nav-link transition hover:text-accent">Membership</a>
+        <a href="#testimonials" class="nav-link transition hover:text-accent">Stories</a>
+        <a href="#gallery" class="nav-link transition hover:text-accent">Gallery</a>
+      </nav>
+
+      <!-- CTA + Mobile Button -->
+      <div class="flex items-center gap-4">
+        <a href="#cta"
+          class="hidden items-center gap-2 rounded-full bg-gradient-to-r from-accent via-accent-soft to-gold px-5 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-black shadow-glow-red transition hover:shadow-glow-gold md:inline-flex">
+          <span>Join Now</span>
+        </a>
+
+        <!-- Hamburger -->
+        <button id="mobile-menu-toggle" aria-label="Toggle navigation"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-100 transition hover:border-accent hover:bg-white/10 md:hidden">
+          <span class="sr-only">Open navigation</span>
+          <div class="space-y-1.5">
+            <span
+              class="block h-0.5 w-5 origin-left rounded-full bg-slate-100 transition-transform duration-300"></span>
+            <span class="block h-0.5 w-4 rounded-full bg-slate-300 transition-opacity duration-300"></span>
+            <span
+              class="block h-0.5 w-5 origin-left rounded-full bg-slate-100 transition-transform duration-300"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Panel -->
+    <nav id="mobile-nav"
+      class="nav-closed mx-auto max-w-6xl space-y-3 px-4 pb-4 pt-1 text-xs font-medium uppercase tracking-[0.22em] text-slate-200 transition-all duration-300 md:hidden">
+      <a href="#about" class="block rounded-full bg-white/5 px-4 py-2.5 hover:bg-white/10">About</a>
+      <a href="#programs" class="block rounded-full bg-white/5 px-4 py-2.5 hover:bg-white/10">Programs</a>
+      <a href="#trainers" class="block rounded-full bg-white/5 px-4 py-2.5 hover:bg-white/10">Trainers</a>
+      <a href="#pricing" class="block rounded-full bg-white/5 px-4 py-2.5 hover:bg-white/10">Membership</a>
+      <a href="#testimonials" class="block rounded-full bg-white/5 px-4 py-2.5 hover:bg-white/10">Stories</a>
+      <a href="#gallery" class="block rounded-full bg-white/5 px-4 py-2.5 hover:bg-white/10">Gallery</a>
+      <a href="#cta"
+        class="block rounded-full bg-gradient-to-r from-accent via-accent-soft to-gold px-4 py-2.5 text-black">Join
+        Now</a>
+    </nav>
+  </header>
+
+  <!-- ===========================
+       Hero Section
+       =========================== -->
+  <main id="hero"
+    class="relative isolate overflow-hidden bg-hero-gradient pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-32">
+    <!-- Ambient gradient orbs for luxury glow -->
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_0%,rgba(255,23,68,0.16),transparent_55%),radial-gradient(circle_at_80%_0%,rgba(255,181,71,0.12),transparent_55%),radial-gradient(circle_at_0%_100%,rgba(99,102,241,0.14),transparent_55%)] opacity-70">
+    </div>
+
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-14 px-4 sm:px-6 lg:flex-row lg:gap-20 lg:px-8">
+      <!-- Hero Copy -->
+      <section class="relative z-10 max-w-xl space-y-8 reveal">
+        <!-- Eyebrow -->
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.65rem] uppercase tracking-[0.32em] text-slate-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-accent to-gold shadow-glow-red"></span>
+          <span>Luxury Performance Club • 24/7</span>
+        </div>
+
+        <!-- Headline -->
+        <div>
+          <h1
+            class="font-display text-[2.6rem] leading-[1.05] tracking-[0.16em] text-slate-50 sm:text-[3.3rem] lg:text-[3.8rem]">
+            UNLEASH <span class="text-gradient">ELITE POWER</span><br />
+            IN A <span class="text-gradient">LUXURY</span> ARENA
+          </h1>
+        </div>
+
+        <!-- Sub-copy -->
+        <p class="max-w-md text-sm leading-relaxed text-slate-300 sm:text-[0.94rem]">
+          Step inside a members-only sanctuary where performance meets prestige. World-class coaches, cinematic lighting
+          and bespoke training protocols engineered to sculpt elite physiques.
+        </p>
+
+        <!-- Hero CTAs -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#pricing"
+            class="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-accent via-accent-soft to-gold px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-black shadow-glow-red transition hover:shadow-glow-gold">
+            <span>Join Now</span>
+            <span
+              class="flex h-7 w-7 items-center justify-center rounded-full bg-black/10 text-[0.8rem] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              →
+            </span>
+          </a>
+          <a href="#about"
+            class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-5 py-3 text-xs font-medium uppercase tracking-[0.26em] text-slate-200 transition hover:border-accent hover:bg-black/70">
+            <span>Explore the Club</span>
+          </a>
+        </div>
+
+        <!-- Stat Bar -->
+        <dl class="mt-4 grid grid-cols-3 gap-4 max-w-md text-[0.7rem] uppercase tracking-[0.26em] text-slate-300">
+          <div>
+            <dt class="text-[0.68rem] text-slate-400">Members Worldwide</dt>
+            <dd class="mt-1 font-display text-2xl text-slate-50">1.2K+</dd>
+          </div>
+          <div>
+            <dt class="text-[0.68rem] text-slate-400">Elite Trainers</dt>
+            <dd class="mt-1 font-display text-2xl text-slate-50">40+</dd>
+          </div>
+          <div>
+            <dt class="text-[0.68rem] text-slate-400">Avg. Body Recomp</dt>
+            <dd class="mt-1 font-display text-2xl text-slate-50">12 W</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Hero Visual: Lottie + Glass Stats -->
+      <section class="relative z-10 w-full max-w-md reveal">
+        <!-- Floating glow behind -->
+        <div
+          class="pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-gradient-to-br from-accent/40 via-accent-soft/20 to-gold/30 opacity-70 blur-3xl">
+        </div>
+
+        <!-- Glass Lottie Container -->
+        <div
+          class="glass-panel relative overflow-hidden rounded-[2.2rem] border border-white/10 bg-card-glass p-5 shadow-soft-elevated">
+
+          <!-- Lottie Animation -->
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[1.8rem] bg-black/60">
+            <!-- Lottie player using an online fitness animation -->
+            <lottie-player class="h-full w-full"
+              src="https://assets8.lottiefiles.com/packages/lf20_3vbOcw.json" background="transparent" speed="1"
+              loop autoplay>
+            </lottie-player>
+
+            <!-- Overlay gradient -->
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-transparent via-40% to-transparent mix-blend-soft-light">
+            </div>
+          </div>
+
+          <!-- Floating Stat Cards inside hero visual -->
+          <div class="mt-5 grid grid-cols-2 gap-3 text-[0.7rem]">
+            <div
+              class="glass-panel flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3.5 py-3">
+              <div>
+                <p class="text-[0.7rem] uppercase tracking-[0.24em] text-slate-400">Recovery Lounge</p>
+                <p class="mt-1 font-display text-xl text-slate-50">Cryo • Infrared</p>
+              </div>
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent to-gold text-[0.7rem] text-black shadow-glow-red">R</span>
+            </div>
+            <div
+              class="glass-panel flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3.5 py-3">
+              <div>
+                <p class="text-[0.7rem] uppercase tracking-[0.24em] text-slate-400">Performance Lab</p>
+                <p class="mt-1 font-display text-xl text-slate-50">VO₂ Max • DEXA</p>
+              </div>
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-accent to-gold text-[0.7rem] text-black shadow-glow-gold">P</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===========================
+       About Section
+       =========================== -->
+  <section id="about"
+    class="parallax-section relative border-t border-white/5 bg-charcoal-soft bg-section-gradient py-16 sm:py-20 lg:py-24">
+    <!-- Parallax glow background -->
+    <div class="parallax-light -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-accent/40"></div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-xl reveal">
+          <p class="text-[0.7rem] uppercase tracking-[0.32em] text-accent">About the Club</p>
+          <h2 class="mt-3 font-display text-3xl tracking-[0.18em] text-slate-50 sm:text-[2.2rem]">
+            A PRIVATE ARENA<br class="hidden sm:block" />FOR DISCIPLINED FEW
+          </h2>
+        </div>
+        <p class="max-w-xl text-sm leading-relaxed text-slate-300 reveal">
+          Ignite Elite is more than a gym – it is a curated performance environment. Every spotlight, plate and leather
+          bench is engineered to immerse you in focus. Train with ex-professional athletes, access biohacking tools, and
+          move through cinematic spaces designed to make discipline feel addictive.
+        </p>
+      </div>
+
+      <!-- Feature Cards -->
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Elite Trainers -->
+        <article
+          class="glass-panel group relative overflow-hidden rounded-3xl border border-white/5 p-6 reveal hover:border-accent/60">
+          <div
+            class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/30 opacity-60 blur-3xl transition group-hover:opacity-90">
+          </div>
+          <div
+            class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-accent to-gold text-xl text-black shadow-glow-red">
+            🏋️
+          </div>
+          <h3 class="mb-2 font-display text-xl tracking-[0.18em] text-slate-50">Elite Trainers</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Train under former pro athletes, sports scientists and IFBB pros. Every coach is vetted for both results and
+            energy – no generic sessions, just precision programming.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-accent">
+            <span class="h-1 w-6 rounded-full bg-accent"></span>
+            <span>1:1, Semi-Private, Labs</span>
+          </div>
+        </article>
+
+        <!-- Luxury Equipment -->
+        <article
+          class="glass-panel group relative overflow-hidden rounded-3xl border border-white/5 p-6 reveal hover:border-accent/60">
+          <div
+            class="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-gold/30 opacity-50 blur-3xl transition group-hover:opacity-90">
+          </div>
+          <div
+            class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-slate-50 to-gold text-xl text-black shadow-glow-gold">
+            💎
+          </div>
+          <h3 class="mb-2 font-display text-xl tracking-[0.18em] text-slate-50">Luxury Equipment</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            From custom hand-stitched benches to competition-grade plates and precision cable systems, every piece is
+            chosen for unmatched feel, control and longevity.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-gold">
+            <span class="h-1 w-6 rounded-full bg-gold"></span>
+            <span>Hammer Strength • Eleiko</span>
+          </div>
+        </article>
+
+        <!-- Exclusive Community -->
+        <article
+          class="glass-panel group relative overflow-hidden rounded-3xl border border-white/5 p-6 reveal hover:border-accent/60">
+          <div
+            class="absolute -right-16 bottom-0 h-36 w-36 rounded-full bg-accent/30 opacity-40 blur-3xl transition group-hover:opacity-90">
+          </div>
+          <div
+            class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-accent-soft to-slate-50 text-xl text-black shadow-glow-red">
+            🔒
+          </div>
+          <h3 class="mb-2 font-display text-xl tracking-[0.18em] text-slate-50">Exclusive Community</h3>
+          <p class="text-sm leading-relaxed text-slate-300">
+            Connect with founders, creatives and high-performers who treat training as non-negotiable. Private events,
+            workshops and quarterly performance reviews are member-only.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-accent-soft">
+            <span class="h-1 w-6 rounded-full bg-accent-soft"></span>
+            <span>Invitation-Only Evenings</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       Programs Section
+       =========================== -->
+  <section id="programs"
+    class="parallax-section relative border-t border-white/5 bg-charcoal py-16 sm:py-20 lg:py-24">
+    <div class="parallax-light -left-16 top-0 h-60 w-60 rounded-full bg-accent/30"></div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <header class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="reveal">
+          <p class="text-[0.7rem] uppercase tracking-[0.32em] text-accent">Programs</p>
+          <h2 class="mt-3 font-display text-3xl tracking-[0.18em] text-slate-50 sm:text-[2.2rem]">
+            BUILT FOR EXTREME<br class="hidden sm:block" />RESULTS – NOT ROUTINE
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-slate-300 reveal">
+          Choose precision tracks engineered around your goals. Each program is phased, data-backed and overseen by
+          specialists – no cookie-cutter templates.
+        </p>
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Strength Training -->
+        <article
+          class="glass-panel group flex h-full flex-col justify-between rounded-3xl border border-white/5 p-5 reveal hover:border-accent">
+          <div>
+            <h3 class="font-display text-xl tracking-[0.16em] text-slate-50">Strength<br />Engineering</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Progressive overload done elegantly. Competition form checks, micro-loading and periodization built for
+              lifetime strength.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.22em]">
+            <span class="text-slate-400">4 phases • 12 weeks</span>
+            <span class="text-accent group-hover:translate-x-0.5 transition">Learn more →</span>
+          </div>
+        </article>
+
+        <!-- Personal Coaching -->
+        <article
+          class="glass-panel group flex h-full flex-col justify-between rounded-3xl border border-white/5 p-5 reveal hover:border-accent">
+          <div>
+            <h3 class="font-display text-xl tracking-[0.16em] text-slate-50">Personal<br />Coaching</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Elite 1:1 mentorship with biometric tracking, habit architecture and weekly recalibration for your
+              lifestyle.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.22em]">
+            <span class="text-slate-400">Ultra-custom plans</span>
+            <span class="text-accent group-hover:translate-x-0.5 transition">Learn more →</span>
+          </div>
+        </article>
+
+        <!-- HIIT -->
+        <article
+          class="glass-panel group flex h-full flex-col justify-between rounded-3xl border border-white/5 p-5 reveal hover:border-accent">
+          <div>
+            <h3 class="font-display text-xl tracking-[0.16em] text-slate-50">HIIT<br />Arenas</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Stadium-grade lighting, curated playlists and coach-led circuits to torch fat and ignite conditioning.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.22em]">
+            <span class="text-slate-400">45 mins • Max output</span>
+            <span class="text-accent group-hover:translate-x-0.5 transition">Learn more →</span>
+          </div>
+        </article>
+
+        <!-- Body Transformation -->
+        <article
+          class="glass-panel group flex h-full flex-col justify-between rounded-3xl border border-accent/60 bg-gradient-to-br from-accent/15 via-charcoal to-gold/5 p-5 reveal shadow-glow-red">
+          <div>
+            <h3 class="font-display text-xl tracking-[0.16em] text-slate-50">Body<br />Reconstruction</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              A 16-week fully guided transformation combining nutrition, training and recovery – engineered for
+              visible, sustainable change.
+            </p>
+          </div>
+          <div
+            class="mt-4 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.22em] text-accent-soft">
+            <span>DEXA tracking • VIP</span>
+            <span class="group-hover:translate-x-0.5 transition">Flagship Program →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       Trainers Section
+       =========================== -->
+  <section id="trainers"
+    class="parallax-section relative border-t border-white/5 bg-charcoal-soft py-16 sm:py-20 lg:py-24">
+    <div class="parallax-light right-0 top-8 h-56 w-56 rounded-full bg-gold/25"></div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <header class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="reveal">
+          <p class="text-[0.7rem] uppercase tracking-[0.32em] text-accent">The Architects</p>
+          <h2 class="mt-3 font-display text-3xl tracking-[0.18em] text-slate-50 sm:text-[2.2rem]">
+            MEET THE MINDS<br class="hidden sm:block" />BEHIND YOUR BLUEPRINT
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-slate-300 reveal">
+          Each coach blends science, art and relentless standards. You are matched based on your goals, schedule and
+          energy – chemistry matters as much as credentials.
+        </p>
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Trainer Card 1 -->
+        <article
+          class="group glass-panel relative overflow-hidden rounded-3xl border border-white/10 p-4 reveal transition hover:-translate-y-1.5 hover:border-accent/80 hover:shadow-glow-red">
+          <div
+            class="relative mb-4 overflow-hidden rounded-2xl bg-gradient-to-tr from-accent/30 via-charcoal to-gold/20">
+            <div
+              class="h-48 w-full bg-[url('https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center transition duration-700 group-hover:scale-105 group-hover:rotate-1">
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-charcoal-soft via-transparent via-40% to-transparent mix-blend-soft-light">
+            </div>
+          </div>
+          <h3 class="font-display text-xl tracking-[0.16em] text-slate-50">DANTE REYES</h3>
+          <p class="mt-1 text-[0.7rem] uppercase tracking-[0.26em] text-accent">Strength Architect • IFBB Pro</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            Specializes in physique symmetry, strength standards and stage conditioning without sacrificing lifestyle.
+          </p>
+        </article>
+
+        <!-- Trainer Card 2 -->
+        <article
+          class="group glass-panel relative overflow-hidden rounded-3xl border border-white/10 p-4 reveal transition hover:-translate-y-1.5 hover:border-accent/80 hover:shadow-glow-gold">
+          <div
+            class="relative mb-4 overflow-hidden rounded-2xl bg-gradient-to-tr from-gold/30 via-charcoal to-accent/20">
+            <div
+              class="h-48 w-full bg-[url('https://images.pexels.com/photos/7676400/pexels-photo-7676400.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center transition duration-700 group-hover:scale-105 group-hover:rotate-1">
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-charcoal-soft via-transparent via-40% to-transparent mix-blend-soft-light">
+            </div>
+          </div>
+          <h3 class="font-display text-xl tracking-[0.16em] text-slate-50">NOVA LI</h3>
+          <p class="mt-1 text-[0.7rem] uppercase tracking-[0.26em] text-gold">Metabolic Specialist • M.S. CSCS</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            Leads HIIT arenas and metabolic labs, using data to design aggressive yet sustainable recomposition plans.
+          </p>
+        </article>
+
+        <!-- Trainer Card 3 -->
+        <article
+          class="group glass-panel relative overflow-hidden rounded-3xl border border-white/10 p-4 reveal transition hover:-translate-y-1.5 hover:border-accent/80 hover:shadow-glow-red">
+          <div
+            class="relative mb-4 overflow-hidden rounded-2xl bg-gradient-to-tr from-accent-soft/30 via-charcoal to-gold/20">
+            <div
+              class="h-48 w-full bg-[url('https://images.pexels.com/photos/6456302/pexels-photo-6456302.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center transition duration-700 group-hover:scale-105 group-hover:rotate-1">
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-charcoal-soft via-transparent via-40% to-transparent mix-blend-soft-light">
+            </div>
+          </div>
+          <h3 class="font-display text-xl tracking-[0.16em] text-slate-50">ARIEL STONE</h3>
+          <p class="mt-1 text-[0.7rem] uppercase tracking-[0.26em] text-accent-soft">Body Rebuild • Rehab & PT</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            Bridges physio and performance. Perfect for rebuilding after injury while still chasing elite aesthetics.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       Pricing / Membership Section
+       =========================== -->
+  <section id="pricing"
+    class="parallax-section relative border-t border-white/5 bg-charcoal py-16 sm:py-20 lg:py-24">
+    <div class="parallax-light -top-10 left-1/4 h-56 w-56 rounded-full bg-accent/35"></div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <header class="mb-10 text-center">
+        <p class="reveal text-[0.7rem] uppercase tracking-[0.32em] text-accent">Membership</p>
+        <h2
+          class="reveal mt-3 font-display text-3xl tracking-[0.18em] text-slate-50 sm:text-[2.2rem] md:text-[2.4rem]">
+          CHOOSE YOUR LEVEL OF<br class="hidden sm:block" />COMMITMENT TO GREATNESS
+        </h2>
+      </header>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Monthly Plan -->
+        <article
+          class="glass-panel relative flex flex-col justify-between rounded-3xl border border-white/10 p-6 text-sm reveal">
+          <div>
+            <p class="text-[0.7rem] uppercase tracking-[0.24em] text-slate-400">Monthly</p>
+            <h3 class="mt-2 font-display text-2xl tracking-[0.18em] text-slate-50">Foundation</h3>
+            <p class="mt-2 text-slate-300">Access the arena, community and baseline amenities with month-to-month
+              freedom.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-200">
+              <li>• Unlimited floor access</li>
+              <li>• Group HIIT arenas</li>
+              <li>• Basic performance check-ins</li>
+            </ul>
+          </div>
+          <div class="mt-5 flex items-end justify-between">
+            <p class="font-display text-3xl text-slate-50">$189<span
+                class="align-super text-xs font-normal text-slate-400">/mo</span></p>
+            <button
+              class="rounded-full border border-white/10 px-4 py-2 text-[0.7rem] uppercase tracking-[0.26em] text-slate-200 transition hover:border-accent hover:text-accent">
+              Start
+            </button>
+          </div>
+        </article>
+
+        <!-- Pro Plan (Highlighted) -->
+        <article
+          class="glass-panel relative flex flex-col justify-between rounded-3xl border border-accent/80 bg-gradient-to-br from-accent/25 via-charcoal to-gold/10 p-6 text-sm reveal shadow-glow-red">
+          <div>
+            <div
+              class="mb-3 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-[0.65rem] uppercase tracking-[0.26em] text-gold">
+              <span class="h-1 w-1 rounded-full bg-gold"></span>
+              <span>Most Popular</span>
+            </div>
+            <p class="text-[0.7rem] uppercase tracking-[0.24em] text-accent-soft">Pro</p>
+            <h3 class="mt-2 font-display text-2xl tracking-[0.18em] text-slate-50">Executive</h3>
+            <p class="mt-2 text-slate-200">For founders, creatives and executives who demand performance on a schedule
+              that never stops.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-100">
+              <li>• 4x personal coaching sessions monthly</li>
+              <li>• Quarterly DEXA + VO₂ max labs</li>
+              <li>• Concierge booking & private lockers</li>
+            </ul>
+          </div>
+          <div class="mt-5 flex items-end justify-between">
+            <p class="font-display text-3xl text-slate-50">$389<span
+                class="align-super text-xs font-normal text-slate-200">/mo</span></p>
+            <button
+              class="group inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-[0.7rem] uppercase tracking-[0.26em] text-black transition hover:bg-gold">
+              <span>Apply</span>
+              <span class="transition group-hover:translate-x-0.5">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Elite Plan -->
+        <article
+          class="glass-panel relative flex flex-col justify-between rounded-3xl border border-white/10 p-6 text-sm reveal">
+          <div>
+            <p class="text-[0.7rem] uppercase tracking-[0.24em] text-slate-400">Elite</p>
+            <h3 class="mt-2 font-display text-2xl tracking-[0.18em] text-slate-50">Founder Circle</h3>
+            <p class="mt-2 text-slate-300">Access everything, with white-glove services and custom-built annual
+              blueprints.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-200">
+              <li>• Unlimited 1:1 coaching</li>
+              <li>• Invite-only workshops & events</li>
+              <li>• Priority access to performance labs</li>
+            </ul>
+          </div>
+          <div class="mt-5 flex items-end justify-between">
+            <p class="font-display text-3xl text-slate-50">By Invite</p>
+            <button
+              class="rounded-full border border-white/10 px-4 py-2 text-[0.7rem] uppercase tracking-[0.26em] text-slate-200 transition hover:border-accent hover:text-accent">
+              Request Call
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       Testimonials Slider Section
+       =========================== -->
+  <section id="testimonials"
+    class="parallax-section relative border-t border-white/5 bg-charcoal-soft py-16 sm:py-20 lg:py-24">
+    <div class="parallax-light left-0 top-10 h-64 w-64 rounded-full bg-accent/30"></div>
+
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <header class="mb-10 text-center">
+        <p class="reveal text-[0.7rem] uppercase tracking-[0.32em] text-accent">Client Stories</p>
+        <h2
+          class="reveal mt-3 font-display text-3xl tracking-[0.18em] text-slate-50 sm:text-[2.2rem] md:text-[2.4rem]">
+          TRANSFORMATIONS THAT<br class="hidden sm:block" />RESET WHAT YOU BELIEVE
+        </h2>
+      </header>
+
+      <!-- Slider Container -->
+      <div class="relative reveal">
+        <div id="testimonial-slider"
+          class="glass-panel relative overflow-hidden rounded-3xl border border-white/10 bg-card-glass p-6 sm:p-8">
+          <!-- Testimonial Slides -->
+          <figure class="testimonial-slide space-y-4">
+            <blockquote class="text-sm leading-relaxed text-slate-200 sm:text-base">
+              "Ignite Elite rebuilt my entire relationship with training. In 6 months I dropped 9kg, added 40kg to my
+              deadlift and actually look forward to 6AM sessions. It feels like training in a sci-fi film set."
+            </blockquote>
+            <figcaption
+              class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-sm">
+              <div>
+                <p class="font-semibold text-slate-50">Lena Ortiz</p>
+                <p class="text-[0.7rem] uppercase tracking-[0.22em] text-slate-400">Founder • Tech Studio</p>
+              </div>
+              <p class="text-xs text-slate-300">Body Recomposition • 24 Weeks</p>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide hidden space-y-4">
+            <blockquote class="text-sm leading-relaxed text-slate-200 sm:text-base">
+              "The Founder Circle membership is the best investment I have made in performance. My coach works around
+              flights, board meetings and time zones – but never lets my standards slip."
+            </blockquote>
+            <figcaption
+              class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-sm">
+              <div>
+                <p class="font-semibold text-slate-50">Marcus Hale</p>
+                <p class="text-[0.7rem] uppercase tracking-[0.22em] text-slate-400">Investor • Global Markets</p>
+              </div>
+              <p class="text-xs text-slate-300">Founder Circle • 18 Months</p>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide hidden space-y-4">
+            <blockquote class="text-sm leading-relaxed text-slate-200 sm:text-base">
+              "I came in post-ACL surgery, scared to move. Ariel and the rehab team rebuilt my mechanics so
+              methodically that I am now lifting heavier than pre-injury and playing sport again."
+            </blockquote>
+            <figcaption
+              class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-sm">
+              <div>
+                <p class="font-semibold text-slate-50">Riya Patel</p>
+                <p class="text-[0.7rem] uppercase tracking-[0.22em] text-slate-400">Creative Director</p>
+              </div>
+              <p class="text-xs text-slate-300">Rehab & Performance • 10 Months</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="mt-5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button id="testimonial-prev"
+              class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-100 transition hover:border-accent hover:bg-black">
+              ←
+            </button>
+            <button id="testimonial-next"
+              class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/40 text-slate-100 transition hover:border-accent hover:bg-black">
+              →
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="h-[3px] w-5 rounded-full bg-accent" data-testimonial-dot></span>
+            <span class="h-[3px] w-3 rounded-full bg-slate-600" data-testimonial-dot></span>
+            <span class="h-[3px] w-3 rounded-full bg-slate-600" data-testimonial-dot></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       Gallery Section
+       =========================== -->
+  <section id="gallery"
+    class="parallax-section relative border-t border-white/5 bg-charcoal py-16 sm:py-20 lg:py-24">
+    <div class="parallax-light left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/25"></div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <header class="mb-8 text-center">
+        <p class="reveal text-[0.7rem] uppercase tracking-[0.32em] text-accent">Gallery</p>
+        <h2 class="reveal mt-3 font-display text-3xl tracking-[0.18em] text-slate-50 sm:text-[2.2rem]">
+          STEP INSIDE THE<br class="hidden sm:block" />LUXURY TRAINING ARENA
+        </h2>
+      </header>
+
+      <!-- Grid of gym images with hover zoom -->
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="reveal space-y-4 md:space-y-4">
+          <div
+            class="group relative overflow-hidden rounded-3xl bg-slate-800/60 shadow-soft-elevated transition hover:-translate-y-1.5">
+            <img
+              src="https://images.pexels.com/photos/7991668/pexels-photo-7991668.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Luxury gym interior" class="h-60 w-full object-cover transition duration-700 group-hover:scale-110">
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-transparent via-40% to-transparent">
+            </div>
+          </div>
+          <div
+            class="group relative overflow-hidden rounded-3xl bg-slate-800/60 shadow-soft-elevated transition hover:-translate-y-1.5">
+            <img
+              src="https://images.pexels.com/photos/7991657/pexels-photo-7991657.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Weights area" class="h-44 w-full object-cover transition duration-700 group-hover:scale-110">
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-transparent via-40% to-transparent">
+            </div>
+          </div>
+        </div>
+        <div class="reveal space-y-4">
+          <div
+            class="group relative overflow-hidden rounded-3xl bg-slate-800/60 shadow-soft-elevated transition hover:-translate-y-1.5">
+            <img
+              src="https://images.pexels.com/photos/7991669/pexels-photo-7991669.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Functional training area"
+              class="h-80 w-full object-cover transition duration-700 group-hover:scale-110">
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-transparent via-40% to-transparent">
+            </div>
+          </div>
+          <div
+            class="group relative overflow-hidden rounded-3xl bg-slate-800/60 shadow-soft-elevated transition hover:-translate-y-1.5">
+            <img
+              src="https://images.pexels.com/photos/7991675/pexels-photo-7991675.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Luxury cardio zone" class="h-32 w-full object-cover transition duration-700 group-hover:scale-110">
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-transparent via-40% to-transparent">
+            </div>
+          </div>
+        </div>
+        <div class="reveal space-y-4">
+          <div
+            class="group relative overflow-hidden rounded-3xl bg-slate-800/60 shadow-soft-elevated transition hover:-translate-y-1.5">
+            <img
+              src="https://images.pexels.com/photos/7991667/pexels-photo-7991667.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Personal training session"
+              class="h-44 w-full object-cover transition duration-700 group-hover:scale-110">
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-transparent via-40% to-transparent">
+            </div>
+          </div>
+          <div
+            class="group relative overflow-hidden rounded-3xl bg-slate-800/60 shadow-soft-elevated transition hover:-translate-y-1.5">
+            <img
+              src="https://images.pexels.com/photos/6695840/pexels-photo-6695840.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Luxury locker room" class="h-60 w-full object-cover transition duration-700 group-hover:scale-110">
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-transparent via-40% to-transparent">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       Call To Action Section
+       =========================== -->
+  <section id="cta"
+    class="parallax-section relative border-t border-white/5 bg-charcoal-soft py-16 sm:py-20 lg:py-24">
+    <div class="parallax-light right-10 top-0 h-64 w-64 rounded-full bg-gold/30"></div>
+
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div
+        class="glass-panel relative overflow-hidden rounded-[2.2rem] border border-accent/40 bg-gradient-to-r from-accent/35 via-charcoal to-gold/25 p-8 text-center shadow-glow-red reveal">
+        <div
+          class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-slate-50/10 blur-3xl mix-blend-soft-light">
+        </div>
+        <div
+          class="pointer-events-none absolute -bottom-16 right-0 h-48 w-48 rounded-full bg-accent-soft/30 blur-3xl mix-blend-soft-light">
+        </div>
+
+        <p class="text-[0.75rem] uppercase tracking-[0.32em] text-slate-200">This is your sign</p>
+        <h2
+          class="mt-4 font-display text-[2.1rem] leading-[1.1] tracking-[0.22em] text-slate-50 sm:text-[2.4rem] md:text-[2.6rem]">
+          TREAT YOUR BODY LIKE<br />THE MOST VALUABLE ASSET
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-100">
+          You already move with intention in every other area of life. Step into an environment where your training
+          finally matches your ambition.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <a href="#pricing"
+            class="group inline-flex items-center gap-3 rounded-full bg-slate-50 px-7 py-3 text-xs font-semibold uppercase tracking-[0.26em] text-charcoal transition hover:bg-gold">
+            <span>Secure Your Spot</span>
+            <span class="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">→</span>
+          </a>
+          <a href="#testimonials"
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-5 py-3 text-xs font-medium uppercase tracking-[0.26em] text-slate-100 transition hover:border-accent">
+            <span>View Client Stories</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       Footer Section
+       =========================== -->
+  <footer class="border-t border-white/10 bg-black py-10 sm:py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-[1.4fr,1fr,1fr] md:items-start">
+        <!-- Brand & Newsletter -->
+        <div class="space-y-5">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-accent via-accent-soft to-gold shadow-glow-red">
+              <span class="font-display text-2xl tracking-tight text-black">IE</span>
+            </div>
+            <div class="leading-tight">
+              <p class="font-display text-lg tracking-[0.16em] text-slate-50">IGNITE ELITE</p>
+              <p class="text-[0.65rem] uppercase tracking-[0.24em] text-slate-400">Luxury Performance Club</p>
+            </div>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-slate-400">
+            Cinematic training, obsessive attention to detail and a community that makes discipline feel natural.
+          </p>
+
+          <!-- Newsletter Signup -->
+          <form class="mt-3 flex flex-col gap-3 sm:flex-row" onsubmit="event.preventDefault();">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" required placeholder="Enter your email"
+              class="w-full rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-slate-50 placeholder:text-slate-500 focus:border-accent focus:outline-none focus:ring-0" />
+            <button type="submit"
+              class="rounded-full bg-gradient-to-r from-accent via-accent-soft to-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.26em] text-black shadow-glow-red transition hover:shadow-glow-gold">
+              Join Newsletter
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="space-y-4 text-sm text-slate-300">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.26em] text-slate-400">Contact</h3>
+          <p>IGNE Studio Tower<br />Level 27, Marina District<br />Los Angeles, CA</p>
+          <p class="text-slate-400">
+            Tel: <a href="tel:+13235551234" class="hover:text-accent">+1 (323) 555-1234</a><br />
+            Email: <a href="mailto:hello@igniteelite.club" class="hover:text-accent">hello@igniteelite.club</a>
+          </p>
+        </div>
+
+        <!-- Social Links -->
+        <div class="space-y-4 text-sm text-slate-300">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.26em] text-slate-400">Connect</h3>
+          <div class="flex flex-wrap gap-2">
+            <a href="#" class="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-200 hover:border-accent"
+              aria-label="Visit Instagram">Instagram</a>
+            <a href="#" class="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-200 hover:border-accent"
+              aria-label="Visit TikTok">TikTok</a>
+            <a href="#" class="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-200 hover:border-accent"
+              aria-label="Visit YouTube">YouTube</a>
+            <a href="#" class="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-200 hover:border-accent"
+              aria-label="Visit LinkedIn">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 border-t border-white/10 pt-4 text-[0.7rem] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year"></span> Ignite Elite Club. All rights reserved.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#" class="hover:text-accent">Privacy Policy</a>
+          <span class="hidden text-slate-700 sm:inline">•</span>
+          <a href="#" class="hover:text-accent">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       Interactivity & Animations JS
+       =========================== -->
+  <script>
+    // Handle current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile navigation toggle
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const nav = document.getElementById('mobile-nav');
+
+      if (!toggle || !nav) return;
+
+      toggle.addEventListener('click', () => {
+        const isOpen = nav.classList.contains('nav-open');
+        nav.classList.toggle('nav-open', !isOpen);
+        nav.classList.toggle('nav-closed', isOpen);
+
+        // Animate hamburger icon
+        const bars = toggle.querySelectorAll('span');
+        if (bars.length === 3) {
+          bars[0].style.transform = isOpen ? 'rotate(0deg)' : 'rotate(35deg) translate(3px, 3px)';
+          bars[2].style.transform = isOpen ? 'rotate(0deg)' : 'rotate(-35deg) translate(3px, -3px)';
+          bars[1].style.opacity = isOpen ? '1' : '0';
+        }
+      });
+
+      // Close mobile nav when clicking a link
+      nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('nav-open');
+          nav.classList.add('nav-closed');
+          const bars = toggle.querySelectorAll('span');
+          if (bars.length === 3) {
+            bars[0].style.transform = 'rotate(0deg)';
+            bars[2].style.transform = 'rotate(0deg)';
+            bars[1].style.opacity = '1';
+          }
+        });
+      });
+    })();
+
+    // Smooth scroll for in-page anchor links (enhanced beyond CSS scroll-smooth)
+    (function () {
+      const links = document.querySelectorAll('a[href^="#"]');
+      links.forEach(link => {
+        link.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href').substring(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            const headerOffset = 80;
+            const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = elementPosition - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    })();
+
+    // Scroll reveal animations using IntersectionObserver
+    (function () {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || !reveals.length) {
+        // Fallback: simply show all
+        reveals.forEach(el => el.classList.add('reveal-active'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal-active');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.15
+        }
+      );
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+
+    // Simple parallax-like movement for glowing lights
+    (function () {
+      const lights = document.querySelectorAll('.parallax-light');
+      if (!lights.length) return;
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY || window.pageYOffset;
+        lights.forEach((light, index) => {
+          const intensity = 0.05 + index * 0.02;
+          const translateY = scrollY * intensity;
+          light.style.transform = `translate3d(0, ${translateY}px, 0)`;
+        });
+      });
+    })();
+
+    // Testimonials slider (auto + manual)
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.testimonial-slide'));
+      const prevBtn = document.getElementById('testimonial-prev');
+      const nextBtn = document.getElementById('testimonial-next');
+      const dots = Array.from(document.querySelectorAll('[data-testimonial-dot]'));
+      if (!slides.length || !prevBtn || !nextBtn) return;
+
+      let current = 0;
+      let intervalId = null;
+
+      function updateSlider(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('hidden', i !== index);
+        });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('w-5', i === index);
+          dot.classList.toggle('w-3', i !== index);
+          dot.classList.toggle('bg-accent', i === index);
+          dot.classList.toggle('bg-slate-600', i !== index);
+        });
+      }
+
+      function next() {
+        current = (current + 1) % slides.length;
+        updateSlider(current);
+      }
+
+      function prev() {
+        current = (current - 1 + slides.length) % slides.length;
+        updateSlider(current);
+      }
+
+      prevBtn.addEventListener('click', () => {
+        prev();
+        restartAuto();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        next();
+        restartAuto();
+      });
+
+      dots.forEach((dot, index) => {
+        dot.style.cursor = 'pointer';
+        dot.addEventListener('click', () => {
+          current = index;
+          updateSlider(current);
+          restartAuto();
+        });
+      });
+
+      function startAuto() {
+        intervalId = setInterval(next, 7000);
+      }
+
+      function restartAuto() {
+        if (intervalId) clearInterval(intervalId);
+        startAuto();
+      }
+
+      // Initialize
+      updateSlider(current);
+      startAuto();
+    })();
+  </script>
+</body>
+
+</html>
